@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.env
+bun.lockb
+.opencode/node_modules/
+.opencode/bun.lockb
+.opencode/bun.lock
+.opencode/package-lock.json

@@ -1,0 +1,21 @@
+{
+  "name": "thai-prompt-preprocessor",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:cli": "bun build src/cli/th.ts --outfile dist/th.js --target bun",
+    "install:cli": "bash install.sh",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  },
+  "engines": {
+    "bun": ">= 1.0"
+  }
+}
