@@ -7,10 +7,10 @@
    * Optional overrides: THAI_REWRITE_BASE_URL, THAI_REWRITE_MODEL,
    * THAI_REWRITE_PROVIDER
    *
-   * No API keys are hardcoded here; opencode-plugin/index.ts reads secrets
+   * No API keys are hardcoded here; th-prompt/index.ts reads secrets
    * from the environment and only uses these defaults as a fallback.
    */
-  "plugin": [["./opencode-plugin/index.ts", {
+  "plugin": [["./th-prompt/index.ts", {
     "provider": "openai",
     "model": "gpt-4o-mini",
     "command": "th"

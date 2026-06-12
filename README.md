@@ -48,7 +48,7 @@ $env:THAI_REWRITE_API_KEY = "sk-..."
 ```
 Alternatively, set it via System Properties → Environment Variables (GUI).
 
-**opencode plugin:** Copy `opencode-plugin/` and `opencode.jsonc` from this repo into your project root. The plugin loads via Bun on all platforms.
+**opencode plugin:** Copy `th-prompt/` and `opencode.jsonc` from this repo into your project root. The plugin loads via Bun on all platforms.
 
 **`th` CLI:**
 ```powershell
@@ -82,7 +82,7 @@ export THAI_REWRITE_API_KEY=sk-...
 echo 'export THAI_REWRITE_API_KEY=sk-...' >> ~/.bashrc && source ~/.bashrc
 ```
 
-**opencode plugin:** Copy `opencode-plugin/` and `opencode.jsonc` into your project root.
+**opencode plugin:** Copy `th-prompt/` and `opencode.jsonc` into your project root.
 
 **`th` CLI — build and install:**
 ```bash
@@ -114,7 +114,7 @@ export THAI_REWRITE_API_KEY=sk-...
 echo 'export THAI_REWRITE_API_KEY=sk-...' >> ~/.zshrc && source ~/.zshrc
 ```
 
-**opencode plugin:** Copy `opencode-plugin/` and `opencode.jsonc` into your project root.
+**opencode plugin:** Copy `th-prompt/` and `opencode.jsonc` into your project root.
 
 **`th` CLI — build and install:**
 ```bash
@@ -176,7 +176,7 @@ Add this to your shell profile (`~/.bashrc`, `~/.zshrc`, etc.) to make it perman
 
 ```jsonc
 {
-  "plugin": [["./opencode-plugin/index.ts", {
+  "plugin": [["./th-prompt/index.ts", {
     "provider": "openai",
     "model": "gpt-4o-mini",
     "command": "th"
@@ -184,7 +184,7 @@ Add this to your shell profile (`~/.bashrc`, `~/.zshrc`, etc.) to make it perman
 }
 ```
 
-Place this file at the root of your project (next to `opencode-plugin/`). The `provider`, `model`, and `command` fields are optional defaults; plugin options take precedence over environment variables.
+Place this file at the root of your project (next to `th-prompt/`). The `provider`, `model`, and `command` fields are optional defaults; plugin options take precedence over environment variables.
 
 ### 3. Use it
 
@@ -343,7 +343,7 @@ You can also set local LLM options directly in `opencode.jsonc`:
 
 ```jsonc
 {
-  "plugin": [["./opencode-plugin/index.ts", {
+  "plugin": [["./th-prompt/index.ts", {
     "provider": "openai",
     "model": "llama3.2",
     "baseURL": "http://localhost:11434/v1",
@@ -417,7 +417,7 @@ bun run dev
 
 ```
 oh-my-prompt/
-├── opencode-plugin/
+├── th-prompt/
 │   └── index.ts          # opencode plugin — registers the chat.message hook
 ├── src/
 │   ├── cli/
