@@ -276,6 +276,84 @@ Plugin options take precedence over environment variables. Environment variables
 | `ollama` | `llama3` | `http://localhost:11434/v1` |
 | `openrouter` | `openai/gpt-4o-mini` | `https://openrouter.ai/api/v1` |
 
+### Local LLM setup — OpenAI-compatible API
+
+This project can use any local server that exposes an OpenAI-compatible Chat Completions API (`/v1/chat/completions`). Two common options are Ollama and vLLM.
+
+> Use an instruct/chat model for prompt rewriting. Base models without a chat template may return poor results or fail on chat-completion requests.
+
+#### Option A — Ollama
+
+Install and start Ollama, then pull a chat model:
+
+```bash
+ollama pull llama3.2
+ollama run llama3.2
+```
+
+Configure this tool to call Ollama's OpenAI-compatible endpoint:
+
+```bash
+export THAI_REWRITE_PROVIDER=openai
+export THAI_REWRITE_MODEL=llama3.2
+export THAI_REWRITE_BASE_URL=http://localhost:11434/v1
+export THAI_REWRITE_API_KEY=ollama
+```
+
+`THAI_REWRITE_API_KEY` is still required by this project, but Ollama ignores the value. Any non-empty dummy value works.
+
+Windows PowerShell equivalent:
+
+```powershell
+$env:THAI_REWRITE_PROVIDER = "openai"
+$env:THAI_REWRITE_MODEL = "llama3.2"
+$env:THAI_REWRITE_BASE_URL = "http://localhost:11434/v1"
+$env:THAI_REWRITE_API_KEY = "ollama"
+```
+
+#### Option B — vLLM
+
+Start vLLM's OpenAI-compatible server with a chat/instruct model:
+
+```bash
+vllm serve NousResearch/Meta-Llama-3-8B-Instruct --dtype auto --api-key token-abc123
+```
+
+Configure this tool to call vLLM:
+
+```bash
+export THAI_REWRITE_PROVIDER=openai
+export THAI_REWRITE_MODEL=NousResearch/Meta-Llama-3-8B-Instruct
+export THAI_REWRITE_BASE_URL=http://localhost:8000/v1
+export THAI_REWRITE_API_KEY=token-abc123
+```
+
+Windows PowerShell equivalent:
+
+```powershell
+$env:THAI_REWRITE_PROVIDER = "openai"
+$env:THAI_REWRITE_MODEL = "NousResearch/Meta-Llama-3-8B-Instruct"
+$env:THAI_REWRITE_BASE_URL = "http://localhost:8000/v1"
+$env:THAI_REWRITE_API_KEY = "token-abc123"
+```
+
+#### opencode plugin example
+
+You can also set local LLM options directly in `opencode.jsonc`:
+
+```jsonc
+{
+  "plugin": [["./opencode-plugin/index.ts", {
+    "provider": "openai",
+    "model": "llama3.2",
+    "baseURL": "http://localhost:11434/v1",
+    "command": "th"
+  }]]
+}
+```
+
+When `baseURL` is set to a local OpenAI-compatible server, the same rewrite pipeline is used; only the model endpoint changes.
+
 ---
 
 ## CLI Flags
